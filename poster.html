@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CREATERIUM - Poster</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 32px;
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  }
+
+  .poster {
+    width: 794px;
+    min-height: 1123px;
+    background: #07090F;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Background decorations ── */
+  .poster::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    bottom: 160px;
+    left: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(74,144,217,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── Header bar ── */
+  .header {
+    padding: 28px 48px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: #C9A84C;
+  }
+
+  .logo span {
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── Hero section ── */
+  .hero {
+    padding: 52px 48px 44px;
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: #C9A84C;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: #C9A84C;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .hero-title .accent { color: #C9A84C; }
+
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 540px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── Divider tag ── */
+  .section-tag {
+    margin: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-tag span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .section-tag::before, .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ── Renewal strip ── */
+  .renewal-strip {
+    margin: 0 48px 36px;
+    background: rgba(74,144,217,0.08);
+    border: 1px solid rgba(74,144,217,0.2);
+    border-left: 3px solid #4A90D9;
+    border-radius: 0 8px 8px 0;
+    padding: 18px 24px;
+  }
+
+  .renewal-strip .tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #4A90D9;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .renewal-strip p {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .renewal-strip .sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* ── Features grid ── */
+  .features {
+    margin: 0 48px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #C9A84C, transparent);
+  }
+
+  .feature-card .icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  .feature-card p {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+  }
+
+  /* ── CTA section ── */
+  .cta {
+    margin-top: auto;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.05) 100%);
+    border-top: 1px solid rgba(201,168,76,0.3);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .cta-text {
+    flex: 1;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #C9A84C;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .cta-main {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .cta-main strong {
+    color: #C9A84C;
+  }
+
+  .cta-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── QR block ── */
+  .qr-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .qr-frame {
+    width: 120px;
+    height: 120px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-frame svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .qr-caption {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 14px 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer .company {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer .url {
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Print styles ── */
+  @media print {
+    body { background: none; padding: 0; }
+    .poster { width: 210mm; min-height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">CREATERIUM<span>Web Production Studio</span></div>
+    <div class="badge">Regus 同拠点パートナー</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="eyebrow">For New Business</div>
+    <div class="hero-title">
+      新規事業を、<br>
+      最短ルートで<span class="accent">収益化</span>へ。
+    </div>
+    <div class="hero-sub">
+      マーケティング視点で設計する、立ち上げから勝負できるWebサイト。<br>
+      テンプレートに頼らない完全コードベース開発で、事業成長を加速します。
+    </div>
+  </div>
+
+  <!-- Section tag -->
+  <div class="section-tag">
+    <span>Renewal</span>
+  </div>
+
+  <!-- Renewal strip -->
+  <div class="renewal-strip">
+    <div class="tag">Site Renewal</div>
+    <p>"とりあえず作っただけ"のサイトを、<br>24時間働く最強の営業マンへ。</p>
+    <div class="sub">徹底したA/Bテストと継続的なLPOで、反響率を劇的に改善します。</div>
+  </div>
+
+  <!-- Section tag -->
+  <div class="section-tag">
+    <span>Why CREATERIUM</span>
+  </div>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature-card">
+      <span class="icon">⚙️</span>
+      <h3>無限の拡張性</h3>
+      <p>テンプレート不使用の完全コードベース。事業フェーズに合わせ柔軟に拡張。</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">📊</span>
+      <h3>データ駆動のLPO</h3>
+      <p>独自開発だから細かいA/Bテストが可能。感覚でなくデータでCVRを最大化。</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">🎯</span>
+      <h3>オーダーメイド設計</h3>
+      <p>新規立ち上げから抜本的リニューアルまで、ビジネスモデルに最適化した設計。</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-text">
+      <div class="cta-label">Contact</div>
+      <div class="cta-main">
+        同じリージャス拠点の<strong>Webパートナー</strong>として、<br>
+        御社の成長を全力でサポートします。
+      </div>
+      <div class="cta-note">
+        お気軽に <strong style="color:rgba(255,255,255,0.75)">リージャス受付スタッフ</strong> へお声がけください。<br>
+        まずは無料相談から。
+      </div>
+    </div>
+    <div class="qr-block">
+      <div class="qr-frame">
+        <!-- QR Code SVG (inline) -->
+        <svg viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top-left finder pattern -->
+          <rect x="1" y="1" width="9" height="9" rx="1" fill="#000"/>
+          <rect x="2" y="2" width="7" height="7" rx="0.5" fill="#fff"/>
+          <rect x="3" y="3" width="5" height="5" rx="0.5" fill="#000"/>
+          <!-- Top-right finder pattern -->
+          <rect x="27" y="1" width="9" height="9" rx="1" fill="#000"/>
+          <rect x="28" y="2" width="7" height="7" rx="0.5" fill="#fff"/>
+          <rect x="29" y="3" width="5" height="5" rx="0.5" fill="#000"/>
+          <!-- Bottom-left finder pattern -->
+          <rect x="1" y="27" width="9" height="9" rx="1" fill="#000"/>
+          <rect x="2" y="28" width="7" height="7" rx="0.5" fill="#fff"/>
+          <rect x="3" y="29" width="5" height="5" rx="0.5" fill="#000"/>
+          <!-- Data modules (representative pattern) -->
+          <rect x="11" y="1" width="1" height="1" fill="#000"/>
+          <rect x="13" y="1" width="1" height="1" fill="#000"/>
+          <rect x="15" y="1" width="2" height="1" fill="#000"/>
+          <rect x="19" y="1" width="1" height="1" fill="#000"/>
+          <rect x="21" y="1" width="3" height="1" fill="#000"/>
+          <rect x="11" y="3" width="3" height="1" fill="#000"/>
+          <rect x="16" y="3" width="1" height="1" fill="#000"/>
+          <rect x="18" y="3" width="2" height="1" fill="#000"/>
+          <rect x="22" y="3" width="3" height="1" fill="#000"/>
+          <rect x="11" y="5" width="1" height="1" fill="#000"/>
+          <rect x="14" y="5" width="2" height="1" fill="#000"/>
+          <rect x="17" y="5" width="1" height="1" fill="#000"/>
+          <rect x="20" y="5" width="1" height="1" fill="#000"/>
+          <rect x="23" y="5" width="2" height="1" fill="#000"/>
+          <rect x="12" y="7" width="2" height="1" fill="#000"/>
+          <rect x="15" y="7" width="3" height="1" fill="#000"/>
+          <rect x="19" y="7" width="2" height="1" fill="#000"/>
+          <rect x="22" y="7" width="3" height="1" fill="#000"/>
+          <rect x="1" y="11" width="2" height="1" fill="#000"/>
+          <rect x="4" y="11" width="3" height="1" fill="#000"/>
+          <rect x="9" y="11" width="1" height="1" fill="#000"/>
+          <rect x="11" y="11" width="3" height="1" fill="#000"/>
+          <rect x="15" y="11" width="1" height="1" fill="#000"/>
+          <rect x="18" y="11" width="2" height="1" fill="#000"/>
+          <rect x="22" y="11" width="1" height="1" fill="#000"/>
+          <rect x="25" y="11" width="2" height="1" fill="#000"/>
+          <rect x="29" y="11" width="3" height="1" fill="#000"/>
+          <rect x="34" y="11" width="2" height="1" fill="#000"/>
+          <rect x="1" y="13" width="1" height="1" fill="#000"/>
+          <rect x="3" y="13" width="2" height="1" fill="#000"/>
+          <rect x="7" y="13" width="1" height="1" fill="#000"/>
+          <rect x="10" y="13" width="2" height="1" fill="#000"/>
+          <rect x="14" y="13" width="3" height="1" fill="#000"/>
+          <rect x="19" y="13" width="1" height="1" fill="#000"/>
+          <rect x="22" y="13" width="3" height="1" fill="#000"/>
+          <rect x="27" y="13" width="2" height="1" fill="#000"/>
+          <rect x="31" y="13" width="1" height="1" fill="#000"/>
+          <rect x="34" y="13" width="2" height="1" fill="#000"/>
+          <rect x="2" y="15" width="3" height="1" fill="#000"/>
+          <rect x="7" y="15" width="2" height="1" fill="#000"/>
+          <rect x="11" y="15" width="1" height="1" fill="#000"/>
+          <rect x="13" y="15" width="2" height="1" fill="#000"/>
+          <rect x="17" y="15" width="3" height="1" fill="#000"/>
+          <rect x="21" y="15" width="1" height="1" fill="#000"/>
+          <rect x="24" y="15" width="2" height="1" fill="#000"/>
+          <rect x="28" y="15" width="1" height="1" fill="#000"/>
+          <rect x="31" y="15" width="3" height="1" fill="#000"/>
+          <rect x="1" y="17" width="1" height="1" fill="#000"/>
+          <rect x="4" y="17" width="1" height="1" fill="#000"/>
+          <rect x="6" y="17" width="2" height="1" fill="#000"/>
+          <rect x="10" y="17" width="3" height="1" fill="#000"/>
+          <rect x="15" y="17" width="1" height="1" fill="#000"/>
+          <rect x="17" y="17" width="2" height="1" fill="#000"/>
+          <rect x="21" y="17" width="1" height="1" fill="#000"/>
+          <rect x="24" y="17" width="3" height="1" fill="#000"/>
+          <rect x="29" y="17" width="1" height="1" fill="#000"/>
+          <rect x="32" y="17" width="2" height="1" fill="#000"/>
+          <rect x="2" y="19" width="2" height="1" fill="#000"/>
+          <rect x="5" y="19" width="1" height="1" fill="#000"/>
+          <rect x="8" y="19" width="2" height="1" fill="#000"/>
+          <rect x="12" y="19" width="1" height="1" fill="#000"/>
+          <rect x="15" y="19" width="3" height="1" fill="#000"/>
+          <rect x="20" y="19" width="2" height="1" fill="#000"/>
+          <rect x="24" y="19" width="1" height="1" fill="#000"/>
+          <rect x="27" y="19" width="3" height="1" fill="#000"/>
+          <rect x="32" y="19" width="1" height="1" fill="#000"/>
+          <rect x="35" y="19" width="1" height="1" fill="#000"/>
+          <rect x="1" y="21" width="3" height="1" fill="#000"/>
+          <rect x="6" y="21" width="2" height="1" fill="#000"/>
+          <rect x="10" y="21" width="1" height="1" fill="#000"/>
+          <rect x="13" y="21" width="2" height="1" fill="#000"/>
+          <rect x="16" y="21" width="1" height="1" fill="#000"/>
+          <rect x="19" y="21" width="3" height="1" fill="#000"/>
+          <rect x="23" y="21" width="2" height="1" fill="#000"/>
+          <rect x="27" y="21" width="1" height="1" fill="#000"/>
+          <rect x="30" y="21" width="2" height="1" fill="#000"/>
+          <rect x="34" y="21" width="2" height="1" fill="#000"/>
+          <rect x="1" y="23" width="1" height="1" fill="#000"/>
+          <rect x="3" y="23" width="2" height="1" fill="#000"/>
+          <rect x="7" y="23" width="1" height="1" fill="#000"/>
+          <rect x="9" y="23" width="3" height="1" fill="#000"/>
+          <rect x="14" y="23" width="1" height="1" fill="#000"/>
+          <rect x="17" y="23" width="2" height="1" fill="#000"/>
+          <rect x="21" y="23" width="1" height="1" fill="#000"/>
+          <rect x="24" y="23" width="3" height="1" fill="#000"/>
+          <rect x="29" y="23" width="2" height="1" fill="#000"/>
+          <rect x="33" y="23" width="3" height="1" fill="#000"/>
+          <!-- Alignment pattern center -->
+          <rect x="28" y="28" width="5" height="5" rx="0.5" fill="#000"/>
+          <rect x="29" y="29" width="3" height="3" rx="0.3" fill="#fff"/>
+          <rect x="30" y="30" width="1" height="1" fill="#000"/>
+          <!-- More data modules -->
+          <rect x="11" y="27" width="2" height="1" fill="#000"/>
+          <rect x="14" y="27" width="1" height="1" fill="#000"/>
+          <rect x="17" y="27" width="3" height="1" fill="#000"/>
+          <rect x="22" y="27" width="1" height="1" fill="#000"/>
+          <rect x="11" y="29" width="1" height="1" fill="#000"/>
+          <rect x="13" y="29" width="2" height="1" fill="#000"/>
+          <rect x="16" y="29" width="1" height="1" fill="#000"/>
+          <rect x="19" y="29" width="2" height="1" fill="#000"/>
+          <rect x="23" y="29" width="1" height="1" fill="#000"/>
+          <rect x="12" y="31" width="3" height="1" fill="#000"/>
+          <rect x="16" y="31" width="2" height="1" fill="#000"/>
+          <rect x="20" y="31" width="1" height="1" fill="#000"/>
+          <rect x="22" y="31" width="2" height="1" fill="#000"/>
+          <rect x="11" y="33" width="1" height="1" fill="#000"/>
+          <rect x="14" y="33" width="1" height="1" fill="#000"/>
+          <rect x="16" y="33" width="3" height="1" fill="#000"/>
+          <rect x="21" y="33" width="1" height="1" fill="#000"/>
+          <rect x="23" y="33" width="2" height="1" fill="#000"/>
+          <rect x="12" y="35" width="2" height="1" fill="#000"/>
+          <rect x="15" y="35" width="1" height="1" fill="#000"/>
+          <rect x="18" y="35" width="2" height="1" fill="#000"/>
+          <rect x="22" y="35" width="3" height="1" fill="#000"/>
+        </svg>
+      </div>
+      <div class="qr-caption">スマホで30秒<br>制作実績はこちら</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="company">CREATERIUM</div>
+    <div class="url">createrium.studio</div>
+  </div>
+
+</div>
+
+</body>
+</html>
